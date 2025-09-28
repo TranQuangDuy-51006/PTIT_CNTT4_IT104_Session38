@@ -5,10 +5,10 @@ import {
   DialogContent,
   DialogTitle,
   TextField,
-} from '@mui/material';
-import React, { useEffect, useState } from 'react';
+} from "@mui/material";
+import React, { useEffect, useState } from "react";
 
-import type { Book } from '../utils/types';
+import type { Book } from "../utils/types";
 
 interface Props {
   open: boolean;
@@ -23,17 +23,22 @@ interface Props {
   }) => void;
 }
 
-const BookForm: React.FC<Props> = ({ open, initial = {}, onClose, onSubmit }) => {
-  const [title, setTitle] = useState(initial.title ?? '');
-  const [author, setAuthor] = useState(initial.author ?? '');
+const BookForm: React.FC<Props> = ({
+  open,
+  initial = {},
+  onClose,
+  onSubmit,
+}) => {
+  const [title, setTitle] = useState(initial.title ?? "");
+  const [author, setAuthor] = useState(initial.author ?? "");
   const [year, setYear] = useState(initial.year ?? new Date().getFullYear());
-  const [category, setCategory] = useState(initial.category ?? '');
+  const [category, setCategory] = useState(initial.category ?? "");
 
   useEffect(() => {
-    setTitle(initial.title ?? '');
-    setAuthor(initial.author ?? '');
+    setTitle(initial.title ?? "");
+    setAuthor(initial.author ?? "");
     setYear(initial.year ?? new Date().getFullYear());
-    setCategory(initial.category ?? '');
+    setCategory(initial.category ?? "");
   }, [initial, open]);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -45,7 +50,7 @@ const BookForm: React.FC<Props> = ({ open, initial = {}, onClose, onSubmit }) =>
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
       <form onSubmit={handleSubmit}>
-        <DialogTitle>{initial.id ? 'Edit Book' : 'Add Book'}</DialogTitle>
+        <DialogTitle>{initial.id ? "Edit Book" : "Add Book"}</DialogTitle>
         <DialogContent className="flex flex-col gap-[15px] space-y-4 !pt-2">
           <TextField
             label="Title"
@@ -78,7 +83,7 @@ const BookForm: React.FC<Props> = ({ open, initial = {}, onClose, onSubmit }) =>
         <DialogActions>
           <Button onClick={onClose}>Cancel</Button>
           <Button type="submit" variant="contained">
-            {initial.id ? 'Save' : 'Add'}
+            {initial.id ? "Save" : "Add"}
           </Button>
         </DialogActions>
       </form>

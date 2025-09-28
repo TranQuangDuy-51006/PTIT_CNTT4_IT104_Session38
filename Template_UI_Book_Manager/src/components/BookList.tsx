@@ -1,6 +1,6 @@
-import type { Book } from '../utils/types';
-import BookItem from './BookItem';
-import React from 'react';
+import type { Book } from "../utils/types";
+import BookItem from "./BookItem";
+import React from "react";
 
 interface Props {
   books: Book[];

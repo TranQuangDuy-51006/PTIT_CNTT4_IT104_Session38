@@ -5,19 +5,18 @@ import {
   MenuItem,
   Select,
   TextField,
-} from '@mui/material';
-
-import React from 'react';
+} from "@mui/material";
+import React from "react";
 
 interface Props {
   search: string;
   category: string;
-  sortBy: 'title' | 'year';
-  sortDir: 'asc' | 'desc';
+  sortBy: "title" | "year";
+  sortDir: "asc" | "desc";
   categories: string[];
   onSearchChange: (s: string) => void;
   onCategoryChange: (c: string) => void;
-  onSortChange: (by: 'title' | 'year', dir: 'asc' | 'desc') => void;
+  onSortChange: (by: "title" | "year", dir: "asc" | "desc") => void;
   onClear: () => void;
 }
 
@@ -64,8 +63,8 @@ const BookSearchSortFilter: React.FC<Props> = ({
           value={`${sortBy}_${sortDir}`}
           label="Sort"
           onChange={(e) => {
-            const [by, dir] = (e.target.value as string).split('_');
-            onSortChange(by as 'title' | 'year', dir as 'asc' | 'desc');
+            const [by, dir] = (e.target.value as string).split("_");
+            onSortChange(by as "title" | "year", dir as "asc" | "desc");
           }}
         >
           <MenuItem value="title_asc">Title A → Z</MenuItem>

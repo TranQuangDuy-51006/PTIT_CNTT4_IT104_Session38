@@ -1,8 +1,8 @@
-import { Card, CardContent, IconButton, Typography } from '@mui/material';
-import { Delete, Edit } from '@mui/icons-material';
+import { Card, CardContent, IconButton, Typography } from "@mui/material";
+import { Delete, Edit } from "@mui/icons-material";
 
-import type { Book } from '../utils/types';
-import React from 'react';
+import type { Book } from "../utils/types";
+import React from "react";
 
 interface Props {
   book: Book;
